@@ -16,7 +16,7 @@ public class Main {
     public static void main(String[] args) {
         System.out.println("A : Lison Guillard");
         System.out.println("B : Bertille Fratangello");
-        System.out.println("C : a completer");
+        System.out.println("C : Eloïse Selingant");
     }
     
 }
