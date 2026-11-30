@@ -41,10 +41,11 @@ public class Evaluateur {
             }
         }
 
-        System.out.println("BP = " + bienPlaces);
-        System.out.println(Arrays.toString(resteSecret));
-        System.out.println(Arrays.toString(resteProposition));
+        for (int i = 0; i < 6; i++) {
 
+    malPlaces = malPlaces +
+        Math.min(resteSecret[i], resteProposition[i]);
+}
         return new Resultat(bienPlaces, malPlaces);
     }
     
