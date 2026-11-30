@@ -9,5 +9,12 @@ package mastermind.modele;
  * @author lison
  */
 public class Verification {
-    pour eloise
+     public static void main(String[] args) {
+    System.out.println(Combinaison.estValide("r b r v"));
+System.out.println(Combinaison.estValide("RRRR"));
+System.out.println(Combinaison.estValide("RBR"));
+System.out.println(Combinaison.estValide("RBRVX"));
+System.out.println(Combinaison.estValide("R ?RV"));
+System.out.println(Combinaison.estValide(""));
+}
 }
