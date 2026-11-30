@@ -11,44 +11,26 @@ public class Verification {
 
     public static void main(String[] args) {
 
-        Combinaison secret = new Combinaison("RBRV");
-
-        ArrayList<Essai> essais = new ArrayList<>();
-
-        Combinaison p1 = new Combinaison("JJOO");
-        Resultat r1 = Evaluateur.evaluer(secret, p1);
-        Essai e1 = new Essai(p1, r1);
-        essais.add(e1);
-
-        Combinaison p2 = new Combinaison("RRRR");
-        Resultat r2 = Evaluateur.evaluer(secret, p2);
-        Essai e2 = new Essai(p2, r2);
-        essais.add(e2);
-
-        Combinaison p3 = new Combinaison("BRRR");
-        Resultat r3 = Evaluateur.evaluer(secret, p3);
-        Essai e3 = new Essai(p3, r3);
-        essais.add(e3);
-
-        System.out.println(essais.size());
-
-        Essai deuxieme = essais.get(1);
-
-        System.out.println(deuxieme.getProposition().getCode());
-        System.out.println(deuxieme.getResultat().getBienPlaces());
-        System.out.println(deuxieme.getResultat().getMalPlaces());
-        System.out.println("Essai\tProposition\tBP\tMP");
+   Partie partie = new Partie(new Combinaison("RBRV"));
 
 for (int i = 0; i < 10; i++) {
-
-    if (i < essais.size()) {
-
-        MainConsole.afficherLigne(i + 1, essais.get(i));
-
-    } else {
-
-        MainConsole.afficherLigne(i + 1, null);
-    }
+    partie.proposer("JJOO");
 }
+
+System.out.println(partie.getEtat());
+System.out.println(partie.getNombreEssais());
+System.out.println(partie.getSecretRevele());
+
+Essai premier = partie.getEssai(0);
+Essai dernier = partie.getEssai(9);
+
+System.out.println(premier.getProposition().getCode());
+System.out.println(premier.getResultat().getBienPlaces());
+System.out.println(premier.getResultat().getMalPlaces());
+
+System.out.println(dernier.getProposition().getCode());
+System.out.println(dernier.getResultat().getBienPlaces());
+System.out.println(dernier.getResultat().getMalPlaces());
+    
     }
 }

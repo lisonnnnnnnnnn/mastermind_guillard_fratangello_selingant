@@ -28,7 +28,7 @@ public Essai getEssai(int i) {
 }
 
 public String getEtat() {
-    return null;
+    return etat;
 }
 public boolean estTerminee() {
 
