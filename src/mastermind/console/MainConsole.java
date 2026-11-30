@@ -61,7 +61,15 @@ public class MainConsole {
 
     Scanner clavier = new Scanner(System.in);
 
-    Combinaison secret = new Combinaison("RBRV");
+    boolean demo = args.length > 0 && "-demo".equals(args[0]);
+
+Combinaison secret;
+
+if (demo) {
+    secret = new Combinaison("RBRV");
+} else {
+    secret = Combinaison.tirer(new Random());
+}
 
     Partie partie = new Partie(secret);
 
