@@ -3,7 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package mastermind.modele;
-
+import java.util.Random;
 /**
  *
  * @author lison
@@ -14,6 +14,19 @@ public class Combinaison {
     public Combinaison(String code) {
         this.code = code;
     }
+    public static Combinaison tirer(Random hasard) {
+
+    String texte = "";
+
+    for (int i = 0; i < 4; i++) {
+
+        int indice = hasard.nextInt(COULEURS.length());
+
+        texte = texte + COULEURS.charAt(indice);
+    }
+
+    return new Combinaison(texte);
+}
     public String getcode() {
         return code;
     }
@@ -35,8 +48,17 @@ public class Combinaison {
         if (COULEURS.indexOf(texte.charAt(i)) == -1) {
             return false;
         }
+        
+    }
+ 
+    return true;}
+    public String couleurA(int position) {
+    return String.valueOf(code.charAt(position));
+
     }
 
-    return true;
-}
+    Object getCode() {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    }
+
 }
