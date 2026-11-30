@@ -29,11 +29,4 @@ public Essai getEssai(int i) {
 
 public String getEtat() {
     return null;
-}public boolean estTerminee() {
-
-    if (etat.equals("gagnee") || etat.equals("perdue")) {
-        return true;
-    }
-
-    return false;
 }
