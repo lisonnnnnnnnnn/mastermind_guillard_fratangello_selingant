@@ -17,4 +17,26 @@ public class Combinaison {
     public String getcode() {
         return code;
     }
+    public static String normaliser(String saisie) {
+    if (saisie == null) {
+        return "";
+    }
+
+    return saisie.replace(" ", "").toUpperCase();
+}
+    public static boolean estValide(String saisie) {
+    String texte = normaliser(saisie);
+
+    if (texte.length() != 4) {
+        return false;
+    }
+
+    for (int i = 0; i < 4; i++) {
+        if (COULEURS.indexOf(texte.charAt(i)) == -1) {
+            return false;
+        }
+    }
+
+    return true;
+}
 }
