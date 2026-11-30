@@ -27,7 +27,7 @@ public class Combinaison {
 
     return new Combinaison(texte);
 }
-    public String getcode() {
+    public String getCode() {
         return code;
     }
     public static String normaliser(String saisie) {
@@ -57,8 +57,5 @@ public class Combinaison {
 
     }
 
-    Object getCode() {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
-    }
 
 }
