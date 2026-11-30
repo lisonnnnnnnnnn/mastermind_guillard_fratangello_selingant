@@ -3,40 +3,38 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package mastermind.modele;
-import java.util.Random;
-/**
- *
- * @author lison
- */
+
+import java.util.ArrayList;
+
 public class Verification {
-
-    public static void tester(String s, String p) {
-
-        Combinaison secret = new Combinaison(s);
-        Combinaison proposition = new Combinaison(p);
-
-        Resultat resultat = Evaluateur.evaluer(secret, proposition);
-
-        System.out.println(s + " / " + p
-                + " : BP = " + resultat.getBienPlaces()
-                + " / MP = " + resultat.getMalPlaces());
-    }
 
     public static void main(String[] args) {
 
-        tester("RBRV", "RBRV");
-        tester("RBRV", "JJOO");
-        tester("RBRV", "RRRR");
-        tester("RBRV", "BRRR");
-        tester("RBRV", "BRVR");
-        tester("RBVJ", "BBOO");
-        tester("RRBB", "BBRR");
-        tester("RRRR", "RBBB");
-        tester("RBVJ", "RBVM");
-        tester("RBVJ", "OBOO");
+        Combinaison secret = new Combinaison("RBRV");
 
-tester("RBRV", "BRRR");
-tester("RBRV", "JJOO");
-tester("RBRV", "BRRR");
+        ArrayList<Essai> essais = new ArrayList<>();
+
+        Combinaison p1 = new Combinaison("JJOO");
+        Resultat r1 = Evaluateur.evaluer(secret, p1);
+        Essai e1 = new Essai(p1, r1);
+        essais.add(e1);
+
+        Combinaison p2 = new Combinaison("RRRR");
+        Resultat r2 = Evaluateur.evaluer(secret, p2);
+        Essai e2 = new Essai(p2, r2);
+        essais.add(e2);
+
+        Combinaison p3 = new Combinaison("BRRR");
+        Resultat r3 = Evaluateur.evaluer(secret, p3);
+        Essai e3 = new Essai(p3, r3);
+        essais.add(e3);
+
+        System.out.println(essais.size());
+
+        Essai deuxieme = essais.get(1);
+
+        System.out.println(deuxieme.getProposition().getCode());
+        System.out.println(deuxieme.getResultat().getBienPlaces());
+        System.out.println(deuxieme.getResultat().getMalPlaces());
     }
 }
