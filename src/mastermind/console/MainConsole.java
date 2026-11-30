@@ -39,7 +39,8 @@ public class MainConsole {
                 essai.getResultat().getMalPlaces()
             );
         }
-    }public static void afficherPlateau(Partie partie) {
+    }
+    public static void afficherPlateau(Partie partie) {
 
     System.out.println("Essai\tProposition\tBP\tMP");
 
@@ -54,5 +55,54 @@ public class MainConsole {
             afficherLigne(i + 1, null);
         }
     }
+   
+}
+    public static void main(String[] args) {
+
+    Scanner clavier = new Scanner(System.in);
+
+    Combinaison secret = new Combinaison("RBRV");
+
+    Partie partie = new Partie(secret);
+
+    while (true) {
+
+        afficherPlateau(partie);
+
+        System.out.println("Essais utilises : "
+                + partie.getNombreEssais() + "/10");
+
+        if (partie.estTerminee()) {
+
+            if (partie.getEtat().equals("gagnee")) {
+                System.out.println("Victoire en "
+                        + partie.getNombreEssais() + " essais !");
+            } else {
+                System.out.println("Vous avez perdu !");
+            }
+
+            System.out.println("Secret : "
+                    + partie.getSecretRevele());
+
+            break;
+        }
+
+        System.out.println("Couleurs : R, B, V, J, O, M");
+        System.out.println("Entrez quatre couleurs :");
+
+        if (!clavier.hasNextLine()) {
+            break;
+        }
+
+        String saisie = clavier.nextLine();
+
+        if (!partie.proposer(saisie)) {
+            System.out.println(
+                "Entrez quatre couleurs parmi R, B, V, J, O, M"
+            );
+        }
+    }
+
+    clavier.close();
 }
 }
