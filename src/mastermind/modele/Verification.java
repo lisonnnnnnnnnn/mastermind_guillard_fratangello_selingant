@@ -5,6 +5,7 @@
 package mastermind.modele;
 
 import java.util.ArrayList;
+import mastermind.console.MainConsole;
 
 public class Verification {
 
@@ -36,5 +37,18 @@ public class Verification {
         System.out.println(deuxieme.getProposition().getCode());
         System.out.println(deuxieme.getResultat().getBienPlaces());
         System.out.println(deuxieme.getResultat().getMalPlaces());
+        System.out.println("Essai\tProposition\tBP\tMP");
+
+for (int i = 0; i < 10; i++) {
+
+    if (i < essais.size()) {
+
+        MainConsole.afficherLigne(i + 1, essais.get(i));
+
+    } else {
+
+        MainConsole.afficherLigne(i + 1, null);
+    }
+}
     }
 }
