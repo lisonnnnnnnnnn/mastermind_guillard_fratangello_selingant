@@ -2,16 +2,33 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
-package mastermind.ihm;
+package mastermind.ihm; 
+
 import javax.swing.*;
 import java.awt.GridLayout;
 import mastermind.modele.*;
+
 /**
  *
  * @author lison
  */
+
 public class FenetreJeu extends javax.swing.JFrame {
     private Partie partie;
+    private final boolean demonstration;
+    
+private void nouvellePartie() {
+
+    Combinaison secret = demonstration
+            ? new Combinaison("RBRV")
+            : Combinaison.tirer(new java.util.Random());
+
+    partie = new Partie(secret);
+
+    brouillon.setLength(0);
+
+    actualiser();
+}
 
 private final StringBuilder brouillon = new StringBuilder();
 
@@ -25,13 +42,15 @@ private final JButton[] boutonsCouleur =
         new JButton[Combinaison.COULEURS.length()];
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FenetreJeu.class.getName());
-
+    
     /**
      * Creates new form FenetreJeu
      */
     public FenetreJeu() {
     initComponents();
     construireComposants();
+    partie = new Partie(new Combinaison("RBRV"));
+    actualiser();
     pack();
 }
     private void construireComposants() {
@@ -86,8 +105,69 @@ private final JButton[] boutonsCouleur =
 }
     private void ajouter(String code) {
 
-
+    if (partie.estTerminee() || brouillon.length() >= 4) {
+        return;
+    }
+    brouillon.append(code);
+    actualiser();
 }
+    
+    private void retirer() {
+    if (partie.estTerminee() || brouillon.length() == 0) {
+        return;
+    }
+    brouillon.deleteCharAt(brouillon.length() - 1);
+    actualiser();
+}
+    
+    private void valider() {
+    if (partie.proposer(brouillon.toString())) {
+        brouillon.setLength(0);
+    }
+    actualiser();
+}
+    
+private void actualiser() {
+
+    int n = partie.getNombreEssais();
+    boolean fini = partie.estTerminee();
+
+    for (int i = 0; i < lignes.length; i++) {
+        lignes[i].afficher(i < n ? partie.getEssai(i) : null);
+    }
+
+    for (int i = 0; i < apercu.length; i++) {
+
+        String code = i < brouillon.length()
+                ? brouillon.substring(i, i + 1) : "";
+
+        apercu[i].afficher(code);
+    }
+
+    for (JButton bouton : boutonsCouleur) {
+        bouton.setEnabled(!fini && brouillon.length() < 4);
+    }
+
+    btnRetirer.setEnabled(!fini && brouillon.length() > 0);
+
+    btnValider.setEnabled(!fini && brouillon.length() == 4);
+
+    btnRejouer.setEnabled(fini);
+
+    lblSecret.setText("Secret : " + partie.getSecretRevele());
+
+    if (!fini) {
+        lblEtat.setText("Essai " + (n + 1) + " sur "
+                + Partie.MAX_ESSAIS);
+
+    } else if ("gagnee".equals(partie.getEtat())) {
+        lblEtat.setText("Victoire en " + n + " essai(s)");
+
+    } else {
+        lblEtat.setText("Perdu en " + n + " essais");
+    }
+}
+
 
     /**
      * This method is called from within the constructor to initialize the form.
