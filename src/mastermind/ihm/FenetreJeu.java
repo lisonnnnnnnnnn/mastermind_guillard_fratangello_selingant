@@ -3,12 +3,26 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package mastermind.ihm;
-
+import javax.swing.*;
+import java.awt.GridLayout;
+import mastermind.modele.*;
 /**
  *
  * @author lison
  */
 public class FenetreJeu extends javax.swing.JFrame {
+    private Partie partie;
+
+private final StringBuilder brouillon = new StringBuilder();
+
+private final LigneGraphique[] lignes =
+        new LigneGraphique[Partie.MAX_ESSAIS];
+
+private final PionGraphique[] apercu =
+        new PionGraphique[4];
+
+private final JButton[] boutonsCouleur =
+        new JButton[Combinaison.COULEURS.length()];
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FenetreJeu.class.getName());
 
@@ -16,8 +30,64 @@ public class FenetreJeu extends javax.swing.JFrame {
      * Creates new form FenetreJeu
      */
     public FenetreJeu() {
-        initComponents();
+    initComponents();
+    construireComposants();
+    pack();
+}
+    private void construireComposants() {
+
+    zonePlateau.setLayout(
+        new GridLayout(lignes.length + 1, 1, 0, 3)
+    );
+
+    JPanel entete = new JPanel(new GridLayout(1, 7, 4, 0));
+
+    for (String titre : new String[]{
+        "Essai", "P1", "P2", "P3", "P4", "BP", "MP"}) {
+
+        entete.add(new JLabel(titre, SwingConstants.CENTER));
     }
+
+    zonePlateau.add(entete);
+
+    for (int i = 0; i < lignes.length; i++) {
+
+        lignes[i] = new LigneGraphique(i + 1);
+        zonePlateau.add(lignes[i]);
+    }
+
+    zoneBrouillon.setLayout(new GridLayout(1, 4, 3, 0));
+
+    for (int i = 0; i < apercu.length; i++) {
+
+        apercu[i] = new PionGraphique();
+        zoneBrouillon.add(apercu[i]);
+    }
+
+    zoneCouleurs.setLayout(new GridLayout(2, 3, 3, 3));
+
+    for (int i = 0; i < boutonsCouleur.length; i++) {
+
+        final String code =
+            String.valueOf(Combinaison.COULEURS.charAt(i));
+
+        JButton bouton = new JButton(code);
+
+        bouton.setBackground(PionGraphique.fond(code));
+        bouton.setForeground(PionGraphique.encre(code));
+        bouton.setOpaque(true);
+
+        bouton.addActionListener(e -> ajouter(code));
+
+        boutonsCouleur[i] = bouton;
+
+        zoneCouleurs.add(bouton);
+    }
+}
+    private void ajouter(String code) {
+
+
+}
 
     /**
      * This method is called from within the constructor to initialize the form.
