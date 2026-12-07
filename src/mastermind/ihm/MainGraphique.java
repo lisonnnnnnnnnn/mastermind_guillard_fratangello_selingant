@@ -5,7 +5,7 @@ public class MainGraphique {
 
         System.out.println("MAIN GRAPHIQUE LANCE");
 
-     boolean demo = true; 
+    boolean demo = false; 
         System.out.println("Mode demo : " + demo);
 
         javax.swing.SwingUtilities.invokeLater(
