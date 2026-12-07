@@ -24,7 +24,8 @@ private void nouvellePartie() {
             : Combinaison.tirer(new java.util.Random());
 
     partie = new Partie(secret);
-
+    
+System.out.println("Secret utilisé : " + secret.getCode());
     brouillon.setLength(0);
 
     actualiser();
@@ -47,11 +48,22 @@ private final JButton[] boutonsCouleur =
      * Creates new form FenetreJeu
      */
     public FenetreJeu() {
+    this(false);
+}
+
+public FenetreJeu(boolean demonstration) {
+
+    this.demonstration = demonstration;
+
     initComponents();
+
     construireComposants();
-    partie = new Partie(new Combinaison("RBRV"));
-    actualiser();
+
+    nouvellePartie();
+
     pack();
+
+    setLocationRelativeTo(null);
 }
     private void construireComposants() {
 
@@ -296,6 +308,7 @@ private void actualiser() {
         btnValider.addActionListener(this::btnValiderActionPerformed);
 
         btnRejouer.setText("Rejouer");
+        btnRejouer.addActionListener(this::btnRejouerActionPerformed);
 
         lblEtat.setText("Essai 1 sur 10");
 
@@ -367,12 +380,16 @@ private void actualiser() {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnRetirerActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRetirerActionPerformed
-        // TODO add your handling code here:
+      retirer();  // TODO add your handling code here:
     }//GEN-LAST:event_btnRetirerActionPerformed
 
     private void btnValiderActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnValiderActionPerformed
-        // TODO add your handling code here:
+        valider();// TODO add your handling code here:
     }//GEN-LAST:event_btnValiderActionPerformed
+
+    private void btnRejouerActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRejouerActionPerformed
+       nouvellePartie(); // TODO add your handling code here:
+    }//GEN-LAST:event_btnRejouerActionPerformed
 
     /**
      * @param args the command line arguments
